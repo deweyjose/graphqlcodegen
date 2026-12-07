@@ -19,24 +19,24 @@ class SchemaTransformationServiceTest {
     // Given
     String schema =
         """
-        schema {
-            query: CustomQuery
-            mutation: CustomMutation
-            subscription: CustomSubscription
-        }
+            schema {
+                query: CustomQuery
+                mutation: CustomMutation
+                subscription: CustomSubscription
+            }
 
-        type CustomQuery {
-            hello: String
-        }
+            type CustomQuery {
+                hello: String
+            }
 
-        type CustomMutation {
-            updateHello(message: String): String
-        }
+            type CustomMutation {
+                updateHello(message: String): String
+            }
 
-        type CustomSubscription {
-            helloEvents: String
-        }
-        """;
+            type CustomSubscription {
+                helloEvents: String
+            }
+            """;
 
     // When
     String transformed = service.transformSchema(schema);
@@ -55,20 +55,20 @@ class SchemaTransformationServiceTest {
     // Given
     String schema =
         """
-        schema {
-            query: CustomQuery
-        }
+            schema {
+                query: CustomQuery
+            }
 
-        type CustomQuery {
-            hello: String
-            user: User
-        }
+            type CustomQuery {
+                hello: String
+                user: User
+            }
 
-        type User {
-            id: ID!
-            name: String!
-        }
-        """;
+            type User {
+                id: ID!
+                name: String!
+            }
+            """;
 
     // When
     String transformed = service.transformSchema(schema);
@@ -87,23 +87,23 @@ class SchemaTransformationServiceTest {
     // Given
     String schema =
         """
-        schema {
-            query: CustomQuery
-        }
+            schema {
+                query: CustomQuery
+            }
 
-        type CustomQuery {
-            hello: String
-        }
+            type CustomQuery {
+                hello: String
+            }
 
-        extend type CustomQuery {
-            user: User
-        }
+            extend type CustomQuery {
+                user: User
+            }
 
-        type User {
-            id: ID!
-            name: String!
-        }
-        """;
+            type User {
+                id: ID!
+                name: String!
+            }
+            """;
 
     // When
     String transformed = service.transformSchema(schema);
@@ -121,11 +121,11 @@ class SchemaTransformationServiceTest {
     // Given
     String schema =
         """
-        type User {
-            id: ID!
-            name: String!
-        }
-        """;
+            type User {
+                id: ID!
+                name: String!
+            }
+            """;
 
     // When
     String transformed = service.transformSchema(schema);
@@ -140,14 +140,14 @@ class SchemaTransformationServiceTest {
     Path schemaFile = tempDir.resolve("schema.graphql");
     String schema =
         """
-        schema {
-            query: CustomQuery
-        }
+            schema {
+                query: CustomQuery
+            }
 
-        type CustomQuery {
-            hello: String
-        }
-        """;
+            type CustomQuery {
+                hello: String
+            }
+            """;
     Files.writeString(schemaFile, schema);
 
     // When
@@ -163,54 +163,54 @@ class SchemaTransformationServiceTest {
   void shouldHandleCustomScalarsInIntrospectionStyleSchema() {
     String schema =
         """
-        schema {
-            query: query_root
-            mutation: mutation_root
-            subscription: subscription_root
-        }
+            schema {
+                query: query_root
+                mutation: mutation_root
+                subscription: subscription_root
+            }
 
-        scalar uuid
-        scalar timestamptz
+            scalar uuid
+            scalar timestamptz
 
-        type query_root {
-            pipeline(where: PipelineBoolExp): [Pipeline!]!
-        }
+            type query_root {
+                pipeline(where: PipelineBoolExp): [Pipeline!]!
+            }
 
-        type mutation_root {
-            insertPipeline(object: PipelineInsertInput!): PipelineMutationResponse!
-        }
+            type mutation_root {
+                insertPipeline(object: PipelineInsertInput!): PipelineMutationResponse!
+            }
 
-        type subscription_root {
-            pipelineStream(where: PipelineBoolExp): [Pipeline!]!
-        }
+            type subscription_root {
+                pipelineStream(where: PipelineBoolExp): [Pipeline!]!
+            }
 
-        type Pipeline {
-            id: uuid!
-            startedAt: timestamptz
-        }
+            type Pipeline {
+                id: uuid!
+                startedAt: timestamptz
+            }
 
-        input PipelineBoolExp {
-            id: UuidComparisonExp
-            startedAt: TimestamptzComparisonExp
-        }
+            input PipelineBoolExp {
+                id: UuidComparisonExp
+                startedAt: TimestamptzComparisonExp
+            }
 
-        input UuidComparisonExp {
-            _eq: uuid
-        }
+            input UuidComparisonExp {
+                _eq: uuid
+            }
 
-        input TimestamptzComparisonExp {
-            _eq: timestamptz
-        }
+            input TimestamptzComparisonExp {
+                _eq: timestamptz
+            }
 
-        input PipelineInsertInput {
-            id: uuid
-            startedAt: timestamptz
-        }
+            input PipelineInsertInput {
+                id: uuid
+                startedAt: timestamptz
+            }
 
-        type PipelineMutationResponse {
-            returning: [Pipeline!]!
-        }
-        """;
+            type PipelineMutationResponse {
+                returning: [Pipeline!]!
+            }
+            """;
 
     String transformed = assertDoesNotThrow(() -> service.transformSchema(schema));
 

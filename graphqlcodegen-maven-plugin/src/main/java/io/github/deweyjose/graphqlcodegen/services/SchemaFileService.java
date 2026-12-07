@@ -79,13 +79,14 @@ public class SchemaFileService {
   public void loadExpandedSchemaPaths(Collection<File> schemaPaths) {
     setSchemaPaths(
         schemaPaths.stream()
-            .map(path -> {
-              if (path.isFile()) {
-                return Stream.of(path);
-              } else {
-                return findGraphQLSFiles(path).stream();
-              }
-            })
+            .map(
+                path -> {
+                  if (path.isFile()) {
+                    return Stream.of(path);
+                  } else {
+                    return findGraphQLSFiles(path).stream();
+                  }
+                })
             .flatMap(stream -> stream)
             .collect(Collectors.toSet()));
   }
